@@ -146,18 +146,20 @@
       </ul>
 
       <h2>2. 端末内に保存される設定データ</h2>
-      <p>ペットの見た目（種類・模様・色・サイズ）、動作設定（フローティングカーソル・画面端のぞき込み等）、ごきげん度などの設定のみ、Android 標準の Jetpack DataStore（<code>pokopet_config</code>）を使用して端末内に保存します。これらのデータは外部へ送信されず、アプリをアンインストールまたはデータ消去することで完全に削除されます。</p>
+      <p>ペットの見た目（種類・模様・色・サイズ・3Dアクセサリー）、ペットの名前、ごきげん度・なかよし度、Assistive オーブのデザイン・形状・サイズ、AssistiveTouch メニュー配置、カスタム操作割り当て、およびお気に入りアプリのパッケージ名（ユーザーが選択した最大 8 件）のみ、Android 標準の Jetpack DataStore（<code>pokopet_config</code>）を使用して端末内に保存します。これらのデータは外部へ送信されず、アプリをアンインストールまたはデータ消去することで完全に削除されます。</p>
 
-      <h2>3. 使用する権限と利用目的</h2>
+      <h2>3. 使用する権限とシステム API</h2>
       <ul>
-        <li><code>SYSTEM_ALERT_WINDOW</code>（他のアプリの上に表示）: 3D ペットおよび自前描画のフローティングカーソルを画面上に重ねて表示するために使用します。</li>
-        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: オーバーレイ表示中のペットを安定して動作させ続けるために使用します。</li>
+        <li><code>SYSTEM_ALERT_WINDOW</code>（他のアプリの上に表示）: 3D ペットおよび AssistiveTouch オーブ／メニューを画面上に重ねて表示するために使用します。</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: オーバーレイ表示中のペットとオーブを安定して動作させ続けるために使用します。</li>
         <li><code>POST_NOTIFICATIONS</code>（通知）: オーバーレイ表示中に一時非表示・再表示・停止の操作ができる常駐通知を表示するために使用します。</li>
+        <li>ランチャーアプリ一覧の参照（<code>&lt;queries&gt;</code> の <code>ACTION_MAIN</code> / <code>CATEGORY_LAUNCHER</code>）: AssistiveTouch のお気に入りアプリ起動機能のために、端末内の起動可能アプリ名・アイコンをローカルのみで参照・一時キャッシュします（<code>QUERY_ALL_PACKAGES</code> 権限は不使用）。アプリ一覧の収集や外部送信は一切行いません。</li>
+        <li>フラッシュライト切替（<code>CameraManager.setTorchMode</code>）: ユーザーがライト操作をタップしたときのみ使用します。<code>CAMERA</code> 権限は要求せず、カメラ画像・映像にアクセスしません。</li>
       </ul>
-      <p><strong>使用しない権限:</strong> 本アプリは <code>AccessibilityService</code>（ユーザー補助）、<code>PACKAGE_USAGE_STATS</code>（使用状況へのアクセス）、<code>INTERNET</code>、カメラ、マイク、位置情報、連絡先、ストレージの権限を使用しません。他のアプリの画面内容、入力文字、操作履歴を読み取ることは一切ありません。</p>
+      <p><strong>使用しない権限:</strong> 本アプリは <code>AccessibilityService</code>（ユーザー補助）、<code>PACKAGE_USAGE_STATS</code>（使用状況へのアクセス）、<code>QUERY_ALL_PACKAGES</code>、<code>INTERNET</code>、<code>CAMERA</code>、マイク、位置情報、連絡先、ストレージの権限を使用しません。他のアプリの画面内容、入力文字、操作履歴を読み取ることは一切ありません。</p>
 
-      <h2>4. センサー・音量・バッテリー情報の扱い</h2>
-      <p>本アプリの演出機能（傾きでころがる・音量ボタンに反応・バッテリー残量ゲージ表示）で端末の傾き、音量変化イベント、バッテリー残量を参照しますが、いずれも端末内のメモリ上でリアルタイム処理するのみで、保存・外部送信は行いません。</p>
+      <h2>4. センサー・音量・再生状態・バッテリー情報の扱い</h2>
+      <p>本アプリの演出機能（傾きでころがる・音量ボタン反応・音楽再生時のリズム反応・バッテリー残量ゲージ表示）で端末の傾き、音量変化イベント、音楽再生中かどうかを示すローカル状態（<code>AudioManager.isMusicActive</code> の真偽値のみ／曲名や音声は一切取得・録音しない）、バッテリー残量を参照しますが、いずれも端末内のメモリ上でリアルタイム処理するのみで、保存・外部送信は行いません。</p>
 
       <h2>5. お子様のプライバシー</h2>
       <p>本アプリは年齢を問わずどなたでもご利用いただけ、個人情報を一切収集しないため、お子様の個人データを取得することもありません。</p>
@@ -173,7 +175,7 @@
         <li>サポート窓口: <a href="https://github.com/KazumaProject/pokopet-privacy/issues">GitHub Issues (pokopet-privacy)</a></li>
       </ul>
 
-      <div class="meta">最終更新日 / Last Updated: 2026-12-28</div>
+      <div class="meta">最終更新日 / Last Updated: 2026-12-29</div>
     </article>
 
     <article class="card hidden" id="content-en" lang="en">
@@ -189,18 +191,20 @@
       </ul>
 
       <h2>2. Local-Only Preferences</h2>
-      <p>Your pet customization (species, pattern, colors, size), behavior toggles (floating cursor, edge peek, etc.), and mood level are stored exclusively on your device using Android Jetpack DataStore (<code>pokopet_config</code>). This data never leaves your device and is completely removed when you clear app storage or uninstall the App.</p>
+      <p>Your pet customization (species, pattern, colors, size, 3D accessory), pet name, mood and affection progress, Assistive Orb design/shape/size, AssistiveTouch menu layout, custom gesture mappings, and user-selected Favorite App package names (up to 8) are stored exclusively on your device using Android Jetpack DataStore (<code>pokopet_config</code>). This data never leaves your device and is completely removed when you clear app storage or uninstall the App.</p>
 
-      <h2>3. Permissions Used</h2>
+      <h2>3. Permissions and System APIs Used</h2>
       <ul>
-        <li><code>SYSTEM_ALERT_WINDOW</code> (Display over other apps): Renders the 3D pet and the self-drawn floating cursor above other apps.</li>
-        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: Keeps the interactive overlay pet running reliably while active.</li>
+        <li><code>SYSTEM_ALERT_WINDOW</code> (Display over other apps): Renders the 3D pet and AssistiveTouch Orb/menu above other apps.</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: Keeps the interactive overlay pet and Orb running reliably while active.</li>
         <li><code>POST_NOTIFICATIONS</code>: Displays an ongoing notification with quick Hide/Show and Stop controls while the overlay is active.</li>
+        <li>Launcher app lookup (<code>&lt;queries&gt;</code> for <code>ACTION_MAIN</code> / <code>CATEGORY_LAUNCHER</code>): Used strictly locally on-device to display app names and icons in the AssistiveTouch Favorite Apps launcher (does <strong>not</strong> use <code>QUERY_ALL_PACKAGES</code>). App lists are never collected or transmitted.</li>
+        <li>Flashlight toggle (<code>CameraManager.setTorchMode</code>): Used solely when you tap the Flashlight control. The App does <strong>not</strong> request the <code>CAMERA</code> permission or access camera imagery.</li>
       </ul>
-      <p><strong>Permissions NOT used:</strong> The App does not use <code>AccessibilityService</code>, <code>PACKAGE_USAGE_STATS</code>, <code>INTERNET</code>, camera, microphone, location, contacts, or external storage permissions. It never reads screen content, keystrokes, or activity from other apps.</p>
+      <p><strong>Permissions NOT used:</strong> The App does not use <code>AccessibilityService</code>, <code>PACKAGE_USAGE_STATS</code>, <code>QUERY_ALL_PACKAGES</code>, <code>INTERNET</code>, <code>CAMERA</code>, microphone, location, contacts, or external storage permissions. It never reads screen content, keystrokes, or activity from other apps.</p>
 
-      <h2>4. Sensors, Volume, and Battery Signals</h2>
-      <p>Optional interactive features (tilt physics, volume-button reactions, and top battery gauge) read device motion, volume change events, and battery level solely in memory in real time. None of these signals are recorded or transmitted.</p>
+      <h2>4. Sensors, Volume, Playback State, and Battery Signals</h2>
+      <p>Optional interactive features (tilt physics, volume-button reactions, music groove animation, and top battery gauge) read device motion, volume change events, the local <code>AudioManager.isMusicActive</code> boolean (never reading track metadata or recording audio), and battery level solely in memory in real time. None of these signals are recorded or transmitted.</p>
 
       <h2>5. Children's Privacy</h2>
       <p>The App collects no personal data from anyone, including children.</p>
@@ -216,7 +220,7 @@
         <li>Support: <a href="https://github.com/KazumaProject/pokopet-privacy/issues">GitHub Issues (pokopet-privacy)</a></li>
       </ul>
 
-      <div class="meta">Last Updated: 2026-12-28</div>
+      <div class="meta">Last Updated: 2026-12-29</div>
     </article>
 
     <footer>&copy; 2026 KazumaProject · PokoPet</footer>
