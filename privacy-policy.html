@@ -146,7 +146,8 @@
       </ul>
 
       <h2>2. 端末内に保存される設定データ</h2>
-      <p>ペットの見た目（種類・模様・色・サイズ・3Dアクセサリー）、ペットの名前、ごきげん度・なかよし度、Assistive オーブのデザイン・形状・サイズ、AssistiveTouch メニュー配置、カスタム操作割り当て、およびお気に入りアプリのパッケージ名（ユーザーが選択した最大 8 件）のみ、Android 標準の Jetpack DataStore（<code>pokopet_config</code>）を使用して端末内に保存します。これらのデータは外部へ送信されず、アプリをアンインストールまたはデータ消去することで完全に削除されます。</p>
+      <p>ペットの見た目（種類・模様・色・サイズ・3Dアクセサリー）、ペットの名前、ごきげん度・なかよし度、Assistive オーブのデザイン・形状・サイズ、AssistiveTouch メニュー配置、カスタム操作割り当て、およびお気に入りアプリのパッケージ名（ユーザーが選択した最大 8 件）は、Android 標準の Jetpack DataStore（<code>pokopet_config</code>）を使用して端末内に保存します。</p>
+      <p>また、オンデバイス C++17 AI エンジン（<code>libpokopet_ai.so</code>）が端末内のふれあい反応から学習した性格データ・重み（<code>pet_brain_v1.bin</code>、約 22 KB）も端末内のみに保存します。学習はすべて端末内で完結し、外部へ送信されることは一切ありません。設定画面の「AI 学習をリセット」からいつでも初期化でき、アプリをアンインストールまたはデータ消去することで完全に削除されます。</p>
 
       <h2>3. 使用する権限とシステム API</h2>
       <ul>
@@ -190,8 +191,9 @@
         <li>No account registration or login is required.</li>
       </ul>
 
-      <h2>2. Local-Only Preferences</h2>
-      <p>Your pet customization (species, pattern, colors, size, 3D accessory), pet name, mood and affection progress, Assistive Orb design/shape/size, AssistiveTouch menu layout, custom gesture mappings, and user-selected Favorite App package names (up to 8) are stored exclusively on your device using Android Jetpack DataStore (<code>pokopet_config</code>). This data never leaves your device and is completely removed when you clear app storage or uninstall the App.</p>
+      <h2>2. Local-Only Preferences &amp; On-Device AI Memory</h2>
+      <p>Your pet customization (species, pattern, colors, size, 3D accessory), pet name, mood and affection progress, Assistive Orb design/shape/size, AssistiveTouch menu layout, custom gesture mappings, and user-selected Favorite App package names (up to 8) are stored exclusively on your device using Android Jetpack DataStore (<code>pokopet_config</code>).</p>
+      <p>In addition, personality traits and weights learned locally by the pure-C++17 on-device AI engine (<code>libpokopet_ai.so</code>) from your interactions are stored strictly on your device (<code>pet_brain_v1.bin</code>, ~22 KB). All learning runs offline on-device and never leaves your device. You can clear it anytime via <strong>Reset AI Memory</strong> in Settings, or completely remove all local data by clearing app storage or uninstalling the App.</p>
 
       <h2>3. Permissions and System APIs Used</h2>
       <ul>
